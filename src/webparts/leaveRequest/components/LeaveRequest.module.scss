@@ -1,0 +1,879 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+ 
+// ─── Design Tokens ──────────────────────────────────────────────
+$primary:      #0f4c81;
+$primary-light: #1a6cb5;
+$primary-pale:  #e8f1fb;
+$accent:        #e67e22;
+$success:       #27ae60;
+$error:         #e74c3c;
+$warning:       #f39c12;
+$info:          #2980b9;
+$text-dark:     #1a1a2e;
+$text-mid:      #4a5568;
+$text-light:    #718096;
+$border:        #dde3ed;
+$bg-page:       #f0f4fa;
+$bg-card:       #ffffff;
+$radius-sm:     6px;
+$radius-md:     12px;
+$radius-lg:     20px;
+$shadow-sm:     0 1px 4px rgba(0,0,0,0.08);
+$shadow-md:     0 4px 16px rgba(0,0,0,0.10);
+$shadow-lg:     0 8px 32px rgba(0,0,0,0.14);
+$font-main:     'Segoe UI', 'Roboto', sans-serif;
+ 
+// ─── Root ────────────────────────────────────────────────────────
+.leaveRequest {
+  font-family: $font-main;
+  background: $bg-page;
+  min-height: 100vh;
+  color: $text-dark;
+ 
+  &.teams {
+    font-family: $ms-font-family-fallbacks;
+  }
+}
+ 
+// ─── Header Banner ───────────────────────────────────────────────
+.headerBanner {
+  background: linear-gradient(135deg, $primary 0%, $primary-light 60%, #2eaadc 100%);
+  padding: 28px 32px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+ 
+  &::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+}
+ 
+.headerContent {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 900px;
+}
+ 
+.headerIconWrap {
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+  width: 60px; height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+ 
+.headerIcon { font-size: 28px; }
+ 
+.headerTitle {
+  margin: 0 0 4px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+ 
+.headerSubtitle {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+ 
+// ─── Tabs ────────────────────────────────────────────────────────
+.tabNav {
+  display: flex;
+  background: $bg-card;
+  border-bottom: 2px solid $border;
+  padding: 0 24px;
+  gap: 4px;
+}
+ 
+.tabBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: $text-mid;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.2s, border-color 0.2s;
+ 
+  &:hover {
+    color: $primary;
+  }
+}
+ 
+.tabBtnActive {
+  color: $primary;
+  border-bottom-color: $primary;
+  font-weight: 600;
+}
+ 
+.tabIcon { font-size: 16px; }
+ 
+.tabContent {
+  padding: 28px 24px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+ 
+// ─── Toast ───────────────────────────────────────────────────────
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  padding: 14px 20px;
+  border-radius: $radius-md;
+  font-size: 14px;
+  font-weight: 500;
+  max-width: 420px;
+  box-shadow: $shadow-lg;
+  animation: slideIn 0.3s ease;
+}
+ 
+.toastSuccess {
+  background: #eaf7ee;
+  color: #1a5c32;
+  border-left: 4px solid $success;
+}
+ 
+.toastError {
+  background: #fdecea;
+  color: #7a1a1a;
+  border-left: 4px solid $error;
+}
+ 
+@keyframes slideIn {
+  from { transform: translateX(60px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+ 
+// ─── Form Container ──────────────────────────────────────────────
+.formContainer {
+  background: $bg-card;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+  padding: 28px 32px;
+}
+ 
+.formHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid $primary-pale;
+}
+ 
+.formHeaderIcon {
+  font-size: 32px;
+  background: $primary-pale;
+  border-radius: 50%;
+  width: 56px; height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ 
+.formTitle {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+  color: $text-dark;
+}
+ 
+.formSubtitle {
+  margin: 0;
+  font-size: 13px;
+  color: $text-light;
+}
+ 
+// ─── Employee Info Card ──────────────────────────────────────────
+.employeeInfoCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(90deg, $primary-pale, #fff);
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+}
+ 
+.employeeAvatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: $primary;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+ 
+.employeeDetails {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+ 
+.employeeName {
+  font-size: 15px;
+  font-weight: 600;
+  color: $text-dark;
+}
+ 
+.employeeEmailText {
+  font-size: 12px;
+  color: $text-light;
+}
+ 
+.employeeBadge {
+  background: $primary;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.4px;
+}
+ 
+// ─── Form Grid ───────────────────────────────────────────────────
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 24px;
+  margin-bottom: 24px;
+}
+ 
+.fullWidth { grid-column: 1 / -1; }
+ 
+// ─── Field Group ─────────────────────────────────────────────────
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+ 
+.fieldLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: $text-dark;
+  letter-spacing: 0.2px;
+}
+ 
+.required { color: $error; margin-left: 2px; }
+ 
+.textInput {
+  height: 42px;
+  padding: 0 14px;
+  border: 1.5px solid $border;
+  border-radius: $radius-sm;
+  font-size: 14px;
+  color: $text-dark;
+  background: #fafbfd;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+ 
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.1);
+    background: #fff;
+  }
+}
+ 
+.textArea {
+  padding: 12px 14px;
+  border: 1.5px solid $border;
+  border-radius: $radius-sm;
+  font-size: 14px;
+  color: $text-dark;
+  background: #fafbfd;
+  outline: none;
+  resize: vertical;
+  font-family: $font-main;
+  transition: border-color 0.2s, box-shadow 0.2s;
+ 
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.1);
+    background: #fff;
+  }
+}
+ 
+.inputError {
+  border-color: $error !important;
+  box-shadow: 0 0 0 3px rgba($error, 0.08) !important;
+}
+ 
+.errorText {
+  font-size: 12px;
+  color: $error;
+  font-weight: 500;
+}
+ 
+.inputWrapper { position: relative; }
+ 
+.inputSpinner {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $primary;
+  animation: spin 1s linear infinite;
+  font-size: 16px;
+}
+ 
+@keyframes spin {
+  from { transform: translateY(-50%) rotate(0deg); }
+  to   { transform: translateY(-50%) rotate(360deg); }
+}
+ 
+// ─── Leave Type Buttons ──────────────────────────────────────────
+.leaveTypeRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+ 
+.leaveTypeBtn {
+  padding: 10px 20px;
+  border: 2px solid $border;
+  border-radius: $radius-md;
+  background: #fafbfd;
+  font-size: 14px;
+  font-weight: 500;
+  color: $text-mid;
+  cursor: pointer;
+  transition: all 0.2s;
+ 
+  &:hover {
+    border-color: $primary-light;
+    color: $primary;
+    background: $primary-pale;
+  }
+}
+ 
+.leaveTypeBtnActive {
+  border-color: $primary;
+  background: $primary-pale;
+  color: $primary;
+  font-weight: 600;
+  box-shadow: 0 0 0 3px rgba($primary, 0.1);
+}
+ 
+// ─── People Picker ───────────────────────────────────────────────
+.peoplePickerWrapper {
+  position: relative;
+}
+ 
+.selectedPerson {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: $primary-pale;
+  border: 1.5px solid $primary;
+  border-radius: $radius-sm;
+  padding: 8px 12px;
+}
+ 
+.personAvatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: $primary;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+ 
+.personAvatarSm {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: $primary-light;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+ 
+.personName {
+  font-size: 14px;
+  font-weight: 600;
+  color: $primary;
+  flex: 1;
+}
+ 
+.personEmail {
+  font-size: 12px;
+  color: $text-light;
+}
+ 
+.clearBtn {
+  background: none;
+  border: none;
+  color: $text-light;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 50%;
+  line-height: 1;
+ 
+  &:hover { background: rgba($error, 0.1); color: $error; }
+}
+ 
+.suggestionsDropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: $bg-card;
+  border: 1.5px solid $border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-lg;
+  z-index: 1000;
+  overflow: hidden;
+  max-height: 240px;
+  overflow-y: auto;
+}
+ 
+.suggestionItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+ 
+  &:hover { background: $primary-pale; }
+}
+ 
+.suggestionInfo {
+  display: flex;
+  flex-direction: column;
+}
+ 
+.suggestionName {
+  font-size: 14px;
+  font-weight: 600;
+  color: $text-dark;
+}
+ 
+.suggestionEmail {
+  font-size: 12px;
+  color: $text-light;
+}
+ 
+.noResults {
+  padding: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: $text-light;
+}
+ 
+// ─── Form Actions ────────────────────────────────────────────────
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid $border;
+}
+ 
+.resetBtn {
+  padding: 10px 24px;
+  border: 2px solid $border;
+  border-radius: $radius-sm;
+  background: #fff;
+  color: $text-mid;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+ 
+  &:hover { border-color: $text-mid; color: $text-dark; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+ 
+.submitBtn {
+  padding: 11px 28px;
+  border: none;
+  border-radius: $radius-sm;
+  background: linear-gradient(135deg, $primary, $primary-light);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba($primary, 0.3);
+  transition: all 0.2s;
+ 
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba($primary, 0.4);
+  }
+ 
+  &:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+}
+ 
+.btnSpinner { opacity: 0.8; }
+ 
+// ─── My Requests ─────────────────────────────────────────────────
+.myRequestsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+ 
+.myRequestsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+ 
+.refreshBtn {
+  padding: 8px 16px;
+  border: 1.5px solid $primary;
+  border-radius: $radius-sm;
+  background: $primary-pale;
+  color: $primary;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+ 
+  &:hover { background: $primary; color: #fff; }
+}
+ 
+// ─── Loading ─────────────────────────────────────────────────────
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 60px 20px;
+  color: $text-light;
+  font-size: 14px;
+}
+ 
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid $border;
+  border-top-color: $primary;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+ 
+// ─── Error & Empty ───────────────────────────────────────────────
+.errorCard {
+  background: #fdecea;
+  border: 1px solid $error;
+  border-radius: $radius-md;
+  padding: 16px 20px;
+  color: #7a1a1a;
+  font-size: 14px;
+}
+ 
+.emptyState {
+  text-align: center;
+  padding: 60px 20px;
+  background: $bg-card;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+ 
+  h3 { font-size: 18px; margin: 12px 0 8px; color: $text-dark; }
+  p  { font-size: 13px; color: $text-light; margin: 0; }
+}
+ 
+.emptyIcon { font-size: 48px; }
+ 
+// ─── Request Cards Grid ──────────────────────────────────────────
+.requestsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+ 
+.requestCard {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: 20px 22px;
+  box-shadow: $shadow-sm;
+  transition: box-shadow 0.2s, transform 0.2s;
+ 
+  &:hover {
+    box-shadow: $shadow-md;
+    transform: translateY(-1px);
+  }
+}
+ 
+.requestCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+ 
+.requestTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+ 
+.requestTitle {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: $text-dark;
+}
+ 
+.leaveTypePill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: $primary-pale;
+  color: $primary;
+}
+ 
+.statusBadge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+}
+ 
+.statusApproved  { background: #eaf7ee; color: #1a5c32; }
+.statusRejected  { background: #fdecea; color: #7a1a1a; }
+.statusPending   { background: #fef9e7; color: #7a5500; }
+.statusCancelled { background: #f4f4f5; color: #444; }
+.statusDraft     { background: #e8f0fe; color: #1a3a8f; }
+ 
+.requestDateRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background: $bg-page;
+  border-radius: $radius-sm;
+  flex-wrap: wrap;
+}
+ 
+.dateBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+ 
+.dateLabel {
+  font-size: 11px;
+  color: $text-light;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+ 
+.dateValue {
+  font-size: 14px;
+  font-weight: 600;
+  color: $text-dark;
+}
+ 
+.dateSeparator {
+  font-size: 18px;
+  color: $text-light;
+}
+ 
+.daysBadge {
+  margin-left: auto;
+  background: $primary;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+ 
+.requestReason {
+  font-size: 13px;
+  color: $text-mid;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 6px;
+}
+ 
+.reasonLabel { font-weight: 600; color: $text-dark; }
+.reasonText  { color: $text-mid; }
+ 
+.managerRow {
+  font-size: 13px;
+  color: $text-mid;
+  margin-bottom: 14px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+ 
+.managerLabel { font-weight: 600; color: $text-dark; }
+.managerName  { color: $primary; font-weight: 500; }
+ 
+// ─── Card Actions ────────────────────────────────────────────────
+.requestActions {
+  display: flex;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid $border;
+}
+ 
+.cancelActionBtn {
+  padding: 7px 16px;
+  border: 1.5px solid $warning;
+  border-radius: $radius-sm;
+  background: #fef9e7;
+  color: #7a5500;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+ 
+  &:hover { background: $warning; color: #fff; }
+}
+ 
+.deleteActionBtn {
+  padding: 7px 16px;
+  border: 1.5px solid $error;
+  border-radius: $radius-sm;
+  background: #fdecea;
+  color: #7a1a1a;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+ 
+  &:hover { background: $error; color: #fff; }
+}
+ 
+// ─── Confirm Dialog ──────────────────────────────────────────────
+.confirmOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9998;
+  animation: fadeIn 0.2s ease;
+}
+ 
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+ 
+.confirmDialog {
+  background: $bg-card;
+  border-radius: $radius-lg;
+  padding: 32px 36px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: $shadow-lg;
+  text-align: center;
+  animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+ 
+@keyframes popIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+ 
+.confirmIcon   { font-size: 42px; margin-bottom: 12px; }
+ 
+.confirmTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: $text-dark;
+  margin: 0 0 10px;
+}
+ 
+.confirmMessage {
+  font-size: 14px;
+  color: $text-mid;
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+ 
+.confirmActions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+ 
+.confirmCancelBtn {
+  padding: 10px 24px;
+  border: 2px solid $border;
+  border-radius: $radius-sm;
+  background: #fff;
+  color: $text-mid;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+ 
+  &:hover { border-color: $text-mid; color: $text-dark; }
+}
+ 
+.confirmOkBtnCancel {
+  padding: 10px 24px;
+  border: none;
+  border-radius: $radius-sm;
+  background: $warning;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+ 
+  &:hover { background: darken($warning, 10%); }
+}
+ 
+.confirmOkBtnDelete {
+  padding: 10px 24px;
+  border: none;
+  border-radius: $radius-sm;
+  background: $error;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+ 
+  &:hover { background: darken($error, 10%); }
+}
+ 
